@@ -1,0 +1,52 @@
+{
+  "name": "databricks-job-runner",
+  "displayName": "Databricks Job Runner",
+  "description": "Browse and run Databricks workflow jobs from VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "databricksJobRunner",
+          "name": "Databricks Jobs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "databricksJobRunner.configure",
+        "title": "Databricks: Configure Credentials"
+      },
+      {
+        "command": "databricksJobRunner.refresh",
+        "title": "Databricks: Refresh Jobs",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "databricksJobRunner.refresh",
+          "when": "view == databricksJobRunner",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
