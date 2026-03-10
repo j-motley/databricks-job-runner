@@ -1,0 +1,74 @@
+[
+  {
+    "job_id": 1,
+    "settings": {
+      "name": "ETL Pipeline - Daily",
+      "notebook_task": {
+        "notebook_path": "/notebooks/etl",
+        "base_parameters": { "date": "2024-01-01", "env": "prod" }
+      }
+    }
+  },
+  {
+    "job_id": 2,
+    "settings": {
+      "name": "ML Model Training",
+      "notebook_task": {
+        "notebook_path": "/notebooks/train",
+        "base_parameters": { "epochs": "10", "learning_rate": "0.001" }
+      }
+    }
+  },
+  {
+    "job_id": 3,
+    "settings": {
+      "name": "Data Quality Checks",
+      "notebook_task": {
+        "notebook_path": "/notebooks/dq",
+        "base_parameters": { "table": "sales", "threshold": "0.95" }
+      }
+    }
+  },
+  {
+    "job_id": 4,
+    "settings": {
+      "name": "Report Generation"
+    }
+  },
+  {
+    "job_id": 5,
+    "settings": {
+      "name": "Database Sync"
+    }
+  },
+  {
+    "job_id": 6,
+    "settings": {
+      "name": "DBT Run - Mock Model",
+      "dbt_task": {
+        "workspace_path": "/dbt/mock_project",
+        "commands": ["dbt run --select t_mock_model.sql"]
+      }
+    }
+  },
+  {
+    "job_id": 7,
+    "settings": {
+      "name": "DBT Run - Mock Tag",
+      "dbt_task": {
+        "workspace_path": "/dbt/mock_project",
+        "commands": ["dbt run --select tag:MOCK"]
+      }
+    }
+  },
+  {
+    "job_id": 8,
+    "settings": {
+      "name": "DBT Test Suite",
+      "dbt_task": {
+        "workspace_path": "/dbt/mock_project",
+        "commands": ["dbt test --select tag:MOCK", "dbt run --select tag:MOCK"]
+      }
+    }
+  }
+]

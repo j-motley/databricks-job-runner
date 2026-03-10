@@ -27,6 +27,31 @@
         "command": "databricksJobRunner.refresh",
         "title": "Databricks: Refresh Jobs",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "databricksJobRunner.runJob",
+        "title": "Run Job",
+        "icon": "$(play)"
+      },
+      {
+        "command": "databricksJobRunner.cancelRun",
+        "title": "Cancel Run",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "databricksJobRunner.openRun",
+        "title": "Open in Databricks",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "databricksJobRunner.filterJobs",
+        "title": "Filter Jobs",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "databricksJobRunner.clearFilter",
+        "title": "Clear Filter",
+        "icon": "$(clear-all)"
       }
     ],
     "menus": {
@@ -34,6 +59,48 @@
         {
           "command": "databricksJobRunner.refresh",
           "when": "view == databricksJobRunner",
+          "group": "navigation"
+        },
+        {
+          "command": "databricksJobRunner.filterJobs",
+          "when": "view == databricksJobRunner",
+          "group": "navigation"
+        },
+        {
+          "command": "databricksJobRunner.clearFilter",
+          "when": "view == databricksJobRunner && databricksJobRunner.hasFilter",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "databricksJobRunner.runJob",
+          "when": "view == databricksJobRunner && viewItem == databricksJob",
+          "group": "inline"
+        },
+        {
+          "command": "databricksJobRunner.runJob",
+          "when": "view == databricksJobRunner && viewItem == databricksJob",
+          "group": "navigation"
+        },
+        {
+          "command": "databricksJobRunner.cancelRun",
+          "when": "view == databricksJobRunner && viewItem == databricksRunActive",
+          "group": "inline"
+        },
+        {
+          "command": "databricksJobRunner.cancelRun",
+          "when": "view == databricksJobRunner && viewItem == databricksRunActive",
+          "group": "navigation"
+        },
+        {
+          "command": "databricksJobRunner.openRun",
+          "when": "view == databricksJobRunner && viewItem =~ /^databricksRun/",
+          "group": "inline"
+        },
+        {
+          "command": "databricksJobRunner.openRun",
+          "when": "view == databricksJobRunner && viewItem =~ /^databricksRun/",
           "group": "navigation"
         }
       ]
